@@ -1,0 +1,8 @@
+---
+project_base_dir: /opt/microservices
+repo_branch: main
+deploy_user: "{{ ansible_user }}"
+
+devops_repo: "https://github.com/MoklokovaKs/DevOps.git"
+frontend_repo: "https://github.com/MoklokovaKs/frontend.git"
+backend_repo: "https://github.com/MoklokovaKs/backend.git"

@@ -1,0 +1,40 @@
+---
+- name: Install Docker and Compose
+  ansible.builtin.apt:
+    name:
+      - docker.io
+      - docker-compose-v2
+    state: present
+    update_cache: yes
+  tags: [install, deploy]
+
+- name: Start Docker service
+  ansible.builtin.systemd:
+    name: docker
+    state: started
+    enabled: yes
+  tags: [install, deploy]
+
+- name: Clone repositories
+  ansible.builtin.git:
+    repo: "{{ item.repo }}"
+    dest: "{{ item.dest }}"
+    version: main
+    force: yes
+  loop:
+    - { repo: "https://github.com/MoklokovaKs/DevOps.git", dest: "/opt/devops" }
+    - { repo: "https://github.com/MoklokovaKs/frontend.git", dest: "/opt/devops/frontend" }
+    - { repo: "https://github.com/MoklokovaKs/backend.git", dest: "/opt/devops/backend" }
+  tags: [clone, deploy]
+
+- name: Start microservices
+  community.docker.docker_compose_v2:
+    project_src: /opt/devops
+    state: present
+  tags: [start, deploy]
+
+- name: Stop microservices
+  community.docker.docker_compose_v2:
+    project_src: /opt/devops
+    state: stopped
+  tags: [stop]

@@ -1,0 +1,6 @@
+---
+- name: Deploy and manage microservices
+  hosts: docker_hosts
+  become: yes
+  roles:
+    - role: deploy_microservices
